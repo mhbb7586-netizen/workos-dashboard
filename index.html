@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkOS — 업무 종합 현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+      <span class="logo-text">WorkOS</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <span class="nav-label">메인</span>
+      <a href="#" class="nav-item active"><i class="fa-solid fa-grid-2"></i><span>대시보드</span></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-circle-check"></i><span>업무 목록</span><span class="nav-badge">5</span></a>
+      <a href="#" class="nav-item"><i class="fa-regular fa-calendar"></i><span>캘린더</span></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-folder-open"></i><span>프로젝트</span></a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">분석</span>
+      <a href="#" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>생산성</span></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-users"></i><span>협업 현황</span><span class="nav-badge urgent">3</span></a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">설정</span>
+      <a href="#" class="nav-item"><i class="fa-regular fa-bell"></i><span>알림</span><span class="nav-badge">12</span></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i><span>설정</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar">JK</div>
+    <div class="user-info"><span class="user-name">김지현</span><span class="user-role">Product Manager</span></div>
+    <button class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="page-title">대시보드</h1>
+      <div class="current-time" id="currentTime"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-indicator"><span class="status-dot"></span><span>실시간 동기화</span></div>
+      <button class="btn-icon" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="badge-dot">12</span></button>
+      <button class="btn-icon"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </header>
+
+  <div class="content-area">
+    <section class="kpi-grid">
+      <div class="kpi-card" data-count="8"><div class="kpi-icon blue"><i class="fa-regular fa-calendar-check"></i></div><div class="kpi-body"><span class="kpi-label">오늘 일정</span><div class="kpi-number" id="kpi-0">0</div><span class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 2건 증가</span></div></div>
+      <div class="kpi-card" data-count="4"><div class="kpi-icon purple"><i class="fa-solid fa-folder-open"></i></div><div class="kpi-body"><span class="kpi-label">진행 중 프로젝트</span><div class="kpi-number" id="kpi-1">0</div><span class="kpi-delta neutral">변동 없음</span></div></div>
+      <div class="kpi-card" data-count="3"><div class="kpi-icon red"><i class="fa-solid fa-circle-exclamation"></i></div><div class="kpi-body"><span class="kpi-label">긴급 업무</span><div class="kpi-number" id="kpi-2">0</div><span class="kpi-delta down"><i class="fa-solid fa-arrow-up"></i> 1건 추가</span></div></div>
+      <div class="kpi-card" data-count="12"><div class="kpi-icon amber"><i class="fa-regular fa-bell"></i></div><div class="kpi-body"><span class="kpi-label">미확인 알림</span><div class="kpi-number" id="kpi-3">0</div><span class="kpi-delta down"><i class="fa-solid fa-arrow-up"></i> 4건 신규</span></div></div>
+      <div class="kpi-card" data-count="21"><div class="kpi-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="kpi-body"><span class="kpi-label">완료된 업무</span><div class="kpi-number" id="kpi-4">0</div><span class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 이번 주 +7</span></div></div>
+      <div class="kpi-card" data-count="84"><div class="kpi-icon teal"><i class="fa-solid fa-bolt"></i></div><div class="kpi-body"><span class="kpi-label">생산성 점수</span><div class="kpi-number" id="kpi-5">0<small>%</small></div><span class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> +6% 향상</span></div></div>
+    </section>
+
+    <section class="daily-briefing">
+      <div class="briefing-header">
+        <div class="briefing-title-row">
+          <div class="briefing-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div><h2>데일리 브리핑</h2><p class="briefing-sub">AI가 분석한 오늘의 업무 현황입니다</p></div>
+        </div>
+        <div class="briefing-loading" id="briefingLoading"><div class="shimmer-bar"></div><div class="shimmer-bar short"></div></div>
+      </div>
+      <div class="briefing-cards" id="briefingCards" style="display:none;">
+        <div class="brief-card warn"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>일정 충돌 감지</strong><p>오후 2시 팀 회의와 클라이언트 미팅이 겹칩니다. 일정 조율이 필요합니다.</p></div></div>
+        <div class="brief-card alert"><i class="fa-solid fa-clock"></i><div><strong>마감 임박</strong><p>금일 마감 예정 업무 3건 — 서비스 기획안, 마케팅 보고서, QA 리포트</p></div></div>
+        <div class="brief-card info"><i class="fa-solid fa-chart-simple"></i><div><strong>생산성 인사이트</strong><p>오전 9–11시 구간 집중도가 가장 높습니다. 핵심 업무를 이 시간에 배치하세요.</p></div></div>
+        <div class="brief-card success"><i class="fa-solid fa-lightbulb"></i><div><strong>추천 액션</strong><p>오늘 우선 처리: 서비스 기획안 수정 → 클라이언트 메일 회신 → 팀 회의 준비</p></div></div>
+      </div>
+    </section>
+
+    <div class="mid-row">
+      <section class="card todo-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-list-check"></i> 업무 목록</h2>
+          <select class="filter-select" id="todoFilter"><option value="all">전체</option><option value="high">긴급</option><option value="medium">보통</option><option value="low">낮음</option><option value="done">완료</option></select>
+        </div>
+        <div class="todo-add">
+          <input type="text" id="todoInput" placeholder="새 업무 추가..." autocomplete="off">
+          <select id="todoPriority"><option value="high">긴급</option><option value="medium" selected>보통</option><option value="low">낮음</option></select>
+          <button id="todoAddBtn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="todo-footer"><span id="todoCount">0개 남음</span><button class="link-btn" id="clearDone">완료 항목 삭제</button></div>
+      </section>
+
+      <section class="card project-section">
+        <div class="card-header"><h2><i class="fa-solid fa-folder-open"></i> 프로젝트 진행률</h2><button class="btn-sm">전체 보기</button></div>
+        <div class="project-list" id="projectList"></div>
+        <div class="project-chart-wrap"><canvas id="projectChart"></canvas></div>
+      </section>
+    </div>
+
+    <div class="bottom-row">
+      <section class="card calendar-section">
+        <div class="card-header">
+          <h2><i class="fa-regular fa-calendar"></i> 캘린더</h2>
+          <div class="cal-nav"><button id="calPrev"><i class="fa-solid fa-chevron-left"></i></button><span id="calTitle"></span><button id="calNext"><i class="fa-solid fa-chevron-right"></i></button></div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="calendar-legend"><span class="leg-item"><span class="leg-dot blue"></span>회의</span><span class="leg-item"><span class="leg-dot purple"></span>마감</span><span class="leg-item"><span class="leg-dot amber"></span>외부 일정</span></div>
+      </section>
+
+      <section class="card analytics-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-chart-line"></i> 생산성 분석</h2>
+          <div class="tab-group" id="analyticsTabs">
+            <button class="tab active" data-tab="focus">집중도</button>
+            <button class="tab" data-tab="weekly">주간</button>
+            <button class="tab" data-tab="type">유형</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="focusChart"></canvas>
+          <canvas id="weeklyChart" style="display:none;"></canvas>
+          <canvas id="typeChart" style="display:none;"></canvas>
+        </div>
+        <div class="analytics-stats">
+          <div class="stat-item"><span class="stat-val">6.2h</span><span class="stat-lbl">평균 집중 시간</span></div>
+          <div class="stat-item"><span class="stat-val">84%</span><span class="stat-lbl">생산성 점수</span></div>
+          <div class="stat-item"><span class="stat-val">09:20</span><span class="stat-lbl">최고 집중 시간</span></div>
+        </div>
+      </section>
+
+      <section class="card comms-section">
+        <div class="card-header"><h2><i class="fa-brands fa-slack"></i> 협업 현황</h2><span class="badge-count">3</span></div>
+        <div class="comms-list" id="commsList"></div>
+        <div class="meeting-requests">
+          <div class="section-sub">회의 요청</div>
+          <div class="meeting-item"><div class="meeting-info"><span class="meeting-name">주간 스프린트 리뷰</span><span class="meeting-time">오늘 오후 3:00</span></div><div class="meeting-actions"><button class="btn-accept">수락</button><button class="btn-decline">거절</button></div></div>
+          <div class="meeting-item"><div class="meeting-info"><span class="meeting-name">클라이언트 킥오프</span><span class="meeting-time">내일 오전 10:30</span></div><div class="meeting-actions"><button class="btn-accept">수락</button><button class="btn-decline">거절</button></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <div class="ai-title"><div class="ai-avatar"><i class="fa-solid fa-robot"></i></div><div><span class="ai-name">AI 어시스턴트</span><span class="ai-status">온라인</span></div></div>
+    <button class="btn-icon" id="aiPanelToggle"><i class="fa-solid fa-angles-right"></i></button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg assistant"><p>안녕하세요 👋 오늘의 업무 현황을 분석했습니다.</p></div>
+    <div class="ai-msg assistant"><ul><li>서비스 기획안 수정 <span class="tag high">긴급</span></li><li>클라이언트 메일 회신 <span class="tag medium">보통</span></li><li>마케팅 일정 확인 <span class="tag low">낮음</span></li></ul></div>
+    <div class="ai-msg assistant"><p>⚡ 오전 9–11시 집중 업무 배치 시 생산성이 약 <strong>23%</strong> 향상될 수 있습니다.</p></div>
+  </div>
+  <div class="ai-quick-actions">
+    <span class="section-sub">빠른 액션</span>
+    <div class="quick-btns">
+      <button class="quick-btn" data-prompt="오늘 일정 요약해줘">📅 일정 요약</button>
+      <button class="quick-btn" data-prompt="업무 우선순위 조언">⚡ 우선순위</button>
+      <button class="quick-btn" data-prompt="생산성 분석 코멘트">📊 생산성</button>
+      <button class="quick-btn" data-prompt="이번 주 마감 정리">🗓 마감 목록</button>
+    </div>
+  </div>
+  <div class="ai-input-area">
+    <input type="text" id="aiInput" placeholder="AI에게 질문하세요..." autocomplete="off">
+    <button id="aiSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</aside>
+<button class="ai-fab" id="aiFab"><i class="fa-solid fa-robot"></i></button>
+<script src="script.js"></script>
+</body>
+</html>
